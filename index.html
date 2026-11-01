@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vossmartin.github.io/november26/">
 <meta property="og:title" content="Swipe Collective / Sa 07.11. / Junction Bar">
-<meta property="og:description" content="Gästeliste / Guest list">
+<meta property="og:description" content="Special Guest: Who The Funk Is Gaia?! · Gästeliste / Guest list">
 <meta property="og:image" content="https://vossmartin.github.io/november26/poster.jpg">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1080">
@@ -125,12 +125,13 @@
   var CONFIG = {
     EXEC_URL: 'https://script.google.com/macros/s/AKfycbzQPVZ4PCUNJJPko3ldFmQ_scIbO438BuMxGy9XWvNX4hQPQdGA0rpoXekN-b5I5dAfpQ/exec',
     band: 'Swipe Collective',          // <- Bandname
+    gast: 'Who The Funk Is Gaia?!', // <- für den Kalender-Titel; Anzeige auf der Seite: info.gast in TEXTE
     titel: 'Konzert in der Junction Bar',
     datumText: 'Samstag, 07.11.2026',  // <- Datum als Anzeigetext (auch Kopf der Druckansicht)
     datumTextEn: 'Saturday, 7 November 2026', // <- Datum auf der englischen Seite
     datumISO: '20261107',              // <- für die Kalender-Links (leer = Links aus); konzert.ics ist eine feste Datei, bei Änderungen mitpflegen
-    einlass: '19:00',
-    beginn: '20:00',
+    einlass: '20:00',
+    beginn: '21:00',
     ort: 'Junction Bar',
     adresse: 'Gneisenaustraße 18, 10961 Berlin', // <- volle Adresse für den Kalendereintrag
     ortAnzeige: 'Junction Bar, Gneisenaustr. 18', // <- Ort, wie er auf der Seite steht
@@ -148,6 +149,7 @@
     <p class="sub hidden" id="h-titel"></p>
 
     <div class="card" id="card-info">
+      <div class="info-line"><span class="ico">✨</span><span id="i-gast" data-t="info.gast">Special Guest: Who&nbsp;The&nbsp;Funk&nbsp;Is&nbsp;Gaia?!</span></div>
       <div class="info-line"><span class="ico">📅</span><span id="i-datum"></span></div>
       <div class="info-line"><span class="ico">🕗</span><span id="i-zeit"></span></div>
       <div class="info-line"><span class="ico">📍</span><span id="i-ort"></span></div>
@@ -290,6 +292,7 @@
       "seite.titel": "Swipe Collective: Gästeliste",
       "poster.alt": "Konzertposter",
       "umschalter": "EN",
+      "info.gast": "Special Guest: Who\u00a0The\u00a0Funk\u00a0Is\u00a0Gaia?!",
       "info.zeit": "Einlass {einlass}, Beginn {beginn}",
       "kalender.google": "Google Kalender",
       "kalender.ics": "Apple / Outlook (.ics)",
@@ -338,7 +341,7 @@
       "fuss.kontakt": "Kontakt: {name}",
       "datenschutz.titel": "Datenschutz",
       "datenschutz.text": "Wir speichern nur, was Du hier selbst angibst: Deinen Namen und die Zahl Deiner Begleitpersonen, dazu den Zeitpunkt der Anmeldung. Keine E-Mail, keine Telefonnummer, keine Cookies, kein Tracking. Die Daten sehen nur wir (die Band). Wir brauchen sie allein für die Einlassliste und löschen sie wenige Tage nach dem Konzert vollständig. Fragen oder Löschwunsch: an Martin (Swipe Collective), am einfachsten über die Person, von der Du den Link hast.",
-      "kalender.beschreibung": "Einlass {einlass}, Beginn {beginn}. Gästeliste: https://vossmartin.github.io/november26/",
+      "kalender.beschreibung": "Special Guest: Who The Funk Is Gaia?!\nEinlass {einlass}, Beginn {beginn}. Gästeliste: https://vossmartin.github.io/november26/",
       "server.bad_request": "Ungültiger Request.",
       "server.unknown_action": "Unbekannte Aktion.",
       "server.frozen_signup": "Die Online-Anmeldung ist geschlossen. Komm einfach vorbei und frag an der Tür.",
@@ -358,6 +361,7 @@
       "seite.titel": "Swipe Collective: Guest list",
       "poster.alt": "Concert poster",
       "umschalter": "DE",
+      "info.gast": "Special Guest: Who\u00a0The\u00a0Funk\u00a0Is\u00a0Gaia?!",
       "info.zeit": "Doors {einlass}, start {beginn}",
       "kalender.google": "Google Calendar",
       "kalender.ics": "Apple / Outlook (.ics)",
@@ -406,7 +410,7 @@
       "fuss.kontakt": "Contact: {name}",
       "datenschutz.titel": "Privacy",
       "datenschutz.text": "We only store what you enter here yourself: your name and the number of your plus-ones, plus the time you signed up. No email, no phone number, no cookies, no tracking. Only we (the band) can see the data. We need it solely for the guest list at the door and will delete it completely a few days after the concert. Questions or deletion requests: contact Martin (Swipe Collective), easiest via the person who sent you the link.",
-      "kalender.beschreibung": "Doors {einlass}, start {beginn}. Guest list: https://vossmartin.github.io/november26/#lang=en",
+      "kalender.beschreibung": "Special Guest: Who The Funk Is Gaia?!\nDoors {einlass}, start {beginn}. Guest list: https://vossmartin.github.io/november26/#lang=en",
       "server.bad_request": "Invalid request.",
       "server.unknown_action": "Unknown action.",
       "server.frozen_signup": "Online sign-up is closed. Just come by and ask at the door.",
@@ -579,7 +583,7 @@
     var d = CONFIG.datumISO;
     var p = {
       action: 'TEMPLATE',
-      text: CONFIG.band + ' — ' + CONFIG.ort,
+      text: CONFIG.band + ' + ' + CONFIG.gast + ' — ' + CONFIG.ort,
       dates: d + 'T' + CONFIG.einlass.replace(':', '') + '00/' + d + 'T235900',
       ctz: 'Europe/Berlin',
       location: CONFIG.ort + ', ' + CONFIG.adresse,
